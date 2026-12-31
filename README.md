@@ -1,4 +1,4 @@
-# WPD: Look into architecture and design decisions from of my time at Walmart
+# Look into architecture and design decisions of the WPD app from of my time as a systems engineer at Walmart
 
 **Basis:** current source and recorded development history  
 **Purpose:** explain the architecture, trade-offs, debugging work, and lessons behind the application.
