@@ -57,7 +57,7 @@ uses the existing RPD-host/Fiery bridge.
   Separate workers are a later deployment boundary, not a prerequisite for
   separating responsibilities in code.
 
-Evidence: [application host](../app.py), [WPD package](../wpd/), [architecture notes](WPD.me).
+Evidence: ../app.py, ../wpd/, WPD.me.
 
 ### D02. Keep Python/FastAPI on the backend and a browser-based interface
 
@@ -70,7 +70,7 @@ Evidence: [application host](../app.py), [WPD package](../wpd/), [architecture n
   Blocking integrations also require deliberate background execution rather
   than running long operations directly in request handling.
 
-Evidence: [launcher](../launcher.py), [application routes](../app.py), [browser application](../static/js/app.js).
+Evidence: ../launcher.py, ../app.py, ../static/js/app.js.
 
 ### D03. Distinguish workflows, modules, jobs, and artifacts
 
@@ -84,7 +84,7 @@ every day. It also makes job-specific evidence separate from editable definition
 Adding a library module embeds a snapshot; later library changes do not silently
 alter workflows that already use it.
 
-Evidence: [graph models](../wpd/models.py), [store](../wpd/store.py), [runtime](../wpd/runtime.py).
+Evidence: ../wpd/models.py, ../wpd/store.py, ../wpd/runtime.py.
 
 ### D04. Treat workflow configuration as typed data
 
@@ -98,7 +98,7 @@ Evidence: [graph models](../wpd/models.py), [store](../wpd/store.py), [runtime](
 - **Trade-off:** schema-valid configuration is not proof of device capability,
   file accessibility, or executable adapter support.
 
-Evidence: [configuration schemas](../wpd/configuration.py), [graph validation](../wpd/models.py).
+Evidence: ../wpd/configuration.py, ../wpd/models.py.
 
 ### D05. Save immutable revisions and publish an explicit revision
 
@@ -112,7 +112,7 @@ Evidence: [configuration schemas](../wpd/configuration.py), [graph validation](.
 - **Trade-off:** users must resolve save conflicts explicitly. Unpublishing
   prevents new runs but does not cancel jobs already accepted.
 
-Evidence: [store transactions and publications](../wpd/store.py), [publication API](../wpd/api.py).
+Evidence: ../wpd/store.py, ../wpd/api.py.
 
 ### D06. Use host-local SQLite for definitions, not as a shared network database
 
@@ -128,7 +128,7 @@ Evidence: [store transactions and publications](../wpd/store.py), [publication A
 For migration, stop the relevant instances and transfer a consistent database
 backup to the destination's local data directory. Do not share live SQLite over SMB.
 
-Evidence: [hosting configuration](../wpd/hosting.py), [store](../wpd/store.py), [in-memory application state](../app.py).
+Evidence: ../wpd/hosting.py, ../wpd/store.py, ../app.py.
 
 ### D07. Preserve the meaning of older definitions
 
@@ -141,7 +141,7 @@ Evidence: [hosting configuration](../wpd/hosting.py), [store](../wpd/store.py), 
 - **Trade-off:** compatibility notices and explicit conversion/reset actions add
   some UI complexity, but make changes intentional and reviewable.
 
-Evidence: [configuration migration](../wpd/configuration.py), [designer compatibility handling](../static/wpd/studio.js).
+Evidence: ../wpd/configuration.py, ../static/wpd/studio.js.
 
 ## Execution and integration decisions
 
@@ -159,7 +159,7 @@ Evidence: [configuration migration](../wpd/configuration.py), [designer compatib
 The WFD help viewer is a separate, explicit CLI inspection action. It is not a
 simulation and may use an Inspire license even though it does not request production.
 
-Evidence: [simulation plans](../wpd/store.py), [live preflight](../wpd/runtime.py), [WFD inspection](../wpd/inspire.py).
+Evidence: ../wpd/store.py, ../wpd/runtime.py, ../wpd/inspire.py.
 
 ### D09. Deliver a supervised vertical slice before unattended automation
 
@@ -175,7 +175,7 @@ The plugin manager exposes two input modes: upload a CSV or explicitly collect
 one CSV from the configured directory. A configured poll interval does not
 install an unattended watcher.
 
-Evidence: [runtime support checks](../wpd/runtime.py), [plugin execution integration](../app.py).
+Evidence: ../wpd/runtime.py, ../app.py.
 
 ### D10. Claim directory inputs before processing
 
@@ -193,7 +193,7 @@ Claims are retained after failures. A copying-stop interval is a heuristic, not
 proof that a sender has finished forever. Producer-ready manifests or an atomic
 handoff are stronger choices for future unattended ingestion.
 
-Evidence: [CSV collection](../wpd/runtime.py), [concurrent-claim regression tests](../web/test_wpd_runtime.py).
+Evidence: ../wpd/runtime.py, ../web/test_wpd_runtime.py.
 
 ### D11. Create job evidence before invoking integrations
 
@@ -207,7 +207,7 @@ Evidence: [CSV collection](../wpd/runtime.py), [concurrent-claim regression test
   Updating a manifest and a shared claim is not one atomic transaction. A crash
   can leave the last checkpoint or mismatched evidence requiring review.
 
-Evidence: [run logging](../utils/run_log_util.py), [folder organization](../utils/file_util.py), [runtime checkpoints](../wpd/runtime.py).
+Evidence: ../utils/run_log_util.py, ../utils/file_util.py, ../wpd/runtime.py.
 
 ### D12. Verify composition output instead of trusting process completion
 
@@ -223,7 +223,7 @@ Evidence: [run logging](../utils/run_log_util.py), [folder organization](../util
 The current adapter uses the existing `-difMODULE ... -e PDF -f ...` command shape
 and the WFD's default PDF export. It does not guess the syntax for other export modes.
 
-Evidence: [composition adapter](../wpd/runtime.py), [existing Inspire utilities](../utils/inspire_util.py).
+Evidence: ../wpd/runtime.py, ../utils/inspire_util.py.
 
 ### D13. Distinguish submission acknowledgement from physical completion
 
@@ -238,7 +238,7 @@ Evidence: [composition adapter](../wpd/runtime.py), [existing Inspire utilities]
 The same principle applies to shipment creation: a timeout/server error is not
 proof that no label or shipment exists.
 
-Evidence: [strict Fiery acknowledgement](../utils/fiery_util.py), [runtime submission states](../wpd/runtime.py).
+Evidence: ../utils/fiery_util.py, ../wpd/runtime.py.
 
 ### D14. Reuse verified adapters without carrying hidden defaults forward
 
@@ -254,7 +254,7 @@ Evidence: [strict Fiery acknowledgement](../utils/fiery_util.py), [runtime submi
 Existing Duplex behavior is reused rather than guessing a new edge-binding
 mapping. General ticket/media/chapter support remains a separate adapter task.
 
-Evidence: [Fiery/JDF helpers](../utils/fiery_util.py), [bridge client](../utils/rpd_client.py), [printer regression tests](../web/test_fiery_trailer.py).
+Evidence: ../utils/fiery_util.py, ../utils/rpd_client.py, ../web/test_fiery_trailer.py.
 
 ### D15. Resolve recurring job identity at execution time
 
@@ -266,7 +266,7 @@ Evidence: [Fiery/JDF helpers](../utils/fiery_util.py), [bridge client](../utils/
 - **Trade-off:** workbook access, valid period selection, and unambiguous descriptions
   become execution dependencies. Missing/invalid reference data must stop the job.
 
-Evidence: [monthly job utilities](../utils/job_ticket_util.py), [runtime identity resolution](../wpd/runtime.py), [ticket-cache tests](../web/test_job_ticket_cache.py).
+Evidence: ../utils/job_ticket_util.py, ../wpd/runtime.py, ../web/test_job_ticket_cache.py.
 
 ### D16. Migrate shipping behind an adapter, preserving useful output contracts
 
@@ -285,7 +285,7 @@ shipping rules, and identifies Canadian rows requiring manual handling rather
 than sending them through an incompatible automated path. Those are source-backed
 regression cases, not a claim that every historical shipping incident is recorded here.
 
-Evidence: [FedEx adapter](../utils/fedex_client.py), [FedEx tests](../web/test_fedex_client.py), [CMI shipping regression](../web/test_cmi_check_pull_part2.py).
+Evidence: ../utils/fedex_client.py, ../web/test_fedex_client.py, ../web/test_cmi_check_pull_part2.py.
 
 ## Interface and deployment decisions
 
@@ -301,7 +301,7 @@ Evidence: [FedEx adapter](../utils/fedex_client.py), [FedEx tests](../web/test_f
 - **Trade-off:** simpler forms must preserve legacy values and offer explicit
   conversion/reset actions. Hiding an editor is not permission to discard its value.
 
-Evidence: [operator forms](../static/wpd/studio.js), [configuration contracts](../wpd/configuration.py).
+Evidence: ../static/wpd/studio.js, ../wpd/configuration.py.
 
 ### D18. Separate canvas navigation from workflow mutations
 
@@ -314,7 +314,7 @@ Evidence: [operator forms](../static/wpd/studio.js), [configuration contracts](.
 - **Trade-off:** pointer gestures require explicit cancellation and coordinate
   handling, especially at different zoom levels and across modal boundaries.
 
-Evidence: [canvas event handling](../static/wpd/studio.js), [canvas styles](../static/wpd/studio.css).
+Evidence: ../static/wpd/studio.js, ../static/wpd/studio.css.
 
 ### D19. Use browser-local draft recovery instead of an unwanted close warning
 
@@ -333,7 +333,7 @@ Recovery ownership and last-written tracking prevent clean or unchanged older
 tabs from erasing/replacing a newer draft. Saved-revision conflicts still apply
 when recovering and saving.
 
-Evidence: [recovery implementation](../static/wpd/studio.js), [documented recovery behavior](WPD.me).
+Evidence: ../static/wpd/studio.js, WPD.me.
 
 ### D20. Make host approval explicit; keep it separate from identity
 
@@ -350,7 +350,7 @@ Recreate the virtual environment on the destination instead of copying a
 machine-specific environment. Start from the project root because some existing
 configuration paths are relative. Restart the launcher after backend/config changes.
 
-Evidence: [host checks](../wpd/hosting.py), [launcher](../launcher.py), [configuration loader](../utils/config.py).
+Evidence: ../wpd/hosting.py, ../launcher.py, ../utils/config.py.
 
 ## Limitations
 
